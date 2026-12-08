@@ -1,0 +1,30 @@
+{
+  "name": "Schwabacher Kinderstube e. V.",
+  "kurzname": "Schwabacher Kinderstube",
+  "motto": "Gemeinsam wachsen – Kinder im Mittelpunkt",
+  "unterzeile": "Elterninitiative in der Schwabacher Innenstadt · seit 1971",
+  "einleitung": "Ein kleiner, familiärer Kindergarten für 25 Kinder von 2,5 Jahren bis zum Schulkindalter. Mit großem Garten, Matschberg und einem Team, das sich nach den Kindern richtet.",
+  "adresse": "Alexanderstr. 7a, 91126 Schwabach",
+  "mail_allgemein": "postfach@schwabacher-kinderstube.de",
+  "mail_platzanfragen": "2.vorstand@schwabacher-kinderstube.de",
+  "mail_foerderung": "foerderung@schwabacher-kinderstube.de",
+  "oeffnungszeiten": [
+    "Mo, Mi, Do 7:30–15:00 Uhr",
+    "Di 7:30–16:00 Uhr",
+    "Fr 7:30–14:00 Uhr"
+  ],
+  "eckdaten": [
+    { "zahl": "25 Kinder", "text": "von 2,5 Jahren bis zum Schulkindalter" },
+    { "zahl": "Seit 1971", "text": "ohne kirchlichen oder städtischen Träger" },
+    { "zahl": "Großer Garten", "text": "mit Matschberg, Fußballplatz und Sandkasten" },
+    { "zahl": "Bio-Essen", "text": "ausgewogene Ernährung jeden Tag" }
+  ],
+  "werte": ["Bewegung", "Kreativität", "Gemeinschaft", "Natur", "Bio-Ernährung", "Vorschule"],
+  "vereinsregister": "VR 10186, Amtsgericht Schwabach",
+  "projekt": {
+    "titel": "Kleine Umweltforscher",
+    "text": "Einmal pro Woche wird die Kinderstube zum Forscherlabor: Was schwimmt, was sinkt? Wohin versickert der Regen im Garten? Mit Lupen, Messbechern und Magneten erforschen die Kinder Wasser, Luft, Licht und die Natur direkt vor der Tür.",
+    "ziel": "[ZIEL IN EURO]",
+    "stand": "[BISHER]"
+  }
+}

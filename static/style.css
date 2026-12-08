@@ -1,0 +1,99 @@
+:root {
+  --gruen: #1f5c4a;
+  --gruen-dunkel: #14402f;
+  --gelb: #ffd23f;
+  --hellgelb: #fff4c9;
+  --rot: #c8442d;
+  --mint: #f2f7f4;
+  --linie: #e1e9e5;
+  --text: #1d2a26;
+  --text-leise: #4a5853;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--text);
+  background: #fff;
+}
+a { color: var(--gruen); }
+a:hover { color: var(--gruen-dunkel); }
+h1, h2, h3 { line-height: 1.15; margin: 0 0 .5em; }
+h2 { font-size: clamp(28px, 4vw, 40px); }
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 max(5vw, 16px); }
+section { padding: clamp(40px, 6vw, 80px) 0; }
+
+.entwurf-banner {
+  background: var(--rot);
+  color: #fff;
+  text-align: center;
+  padding: 10px 16px;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+header.kopf { border-bottom: 1px solid var(--linie); }
+header.kopf .wrap {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 12px 32px; padding-top: 16px; padding-bottom: 16px;
+}
+.marke { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text); font-weight: 800; font-size: 20px; line-height: 1.1; }
+nav { display: flex; flex-wrap: wrap; gap: 6px 22px; font-weight: 700; font-size: 16px; }
+nav a { text-decoration: none; padding: 6px 0; }
+.knopf {
+  display: inline-block; text-decoration: none; font-weight: 700;
+  padding: 12px 22px; border-radius: 999px; min-height: 44px;
+}
+.knopf.primaer { background: var(--gelb); color: var(--text); }
+.knopf.rahmen { border: 2px solid #fff; color: #fff; padding: 10px 20px; }
+.knopf.dunkel { background: var(--gruen); color: #fff; }
+.knopf:hover { filter: brightness(.95); }
+
+.held { background: var(--gruen); color: #fff; }
+.held .wrap { display: flex; flex-wrap: wrap; gap: 40px; align-items: center; }
+.held .text { flex: 1 1 380px; min-width: 0; }
+.held .bild { flex: 1 1 340px; min-width: 0; }
+.held .unterzeile { color: var(--gelb); font-weight: 700; margin: 0 0 12px; }
+.held h1 { font-size: clamp(36px, 5.4vw, 60px); }
+.held p.einleitung { font-size: 19px; color: #e3efe9; max-width: 34em; }
+.held .knoepfe { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.bildplatz {
+  aspect-ratio: 4 / 3; border-radius: 20px; background: #2f7a62;
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  color: #e3efe9; font-size: 15px; padding: 24px;
+}
+
+.eckdaten { background: var(--hellgelb); padding: 28px 0; }
+.eckdaten .wrap { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+.eckdaten b { display: block; font-size: 26px; }
+
+.karten { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+.karte { border: 1px solid var(--linie); border-radius: 18px; padding: 24px; background: #fff; }
+.karte .datum { color: var(--rot); font-weight: 700; font-size: 14px; }
+.karte h3 { margin: 6px 0 8px; font-size: 22px; }
+.karte p { margin: 0 0 .6em; color: #3e4d48; }
+
+.mint { background: var(--mint); }
+.gelb { background: var(--hellgelb); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 16px 0 0; list-style: none; }
+.chips li { background: #fff; border: 1px solid #cfe0d8; border-radius: 999px; padding: 6px 14px; font-weight: 600; font-size: 15px; }
+
+.termin { display: flex; flex-wrap: wrap; gap: 4px 24px; padding: 16px 0; border-top: 1px solid #ecd98a; }
+.termin .wann { flex: 0 0 170px; font-weight: 800; font-size: 19px; color: var(--gruen); }
+.termin .was { flex: 1 1 280px; min-width: 0; }
+.termin .was span { color: var(--text-leise); }
+
+.zwei { display: flex; flex-wrap: wrap; gap: 32px; }
+.zwei > * { flex: 1 1 340px; min-width: 0; }
+.kasten { background: var(--mint); border-radius: 20px; padding: 24px; }
+.hinweis { font-size: 14px; color: var(--text-leise); }
+
+.fortschritt { background: var(--hellgelb); border-radius: 16px; padding: 18px 20px; }
+.balken { height: 14px; background: #fff; border-radius: 999px; margin-top: 10px; overflow: hidden; }
+.balken div { height: 100%; background: var(--rot); border-radius: 999px; }
+
+footer.fuss { background: var(--gruen); color: #e3efe9; padding: 28px 0; font-size: 15px; }
+footer.fuss .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+footer.fuss a { color: var(--gelb); }
