@@ -61,7 +61,7 @@ def seite(titel, kita, inhalt, aktiv):
 <div class="entwurf-banner" role="note">Entwurf – nicht die offizielle Website der Schwabacher Kinderstube e. V.</div>
 <header class="kopf"><div class="wrap">
 <a class="marke" href="index.html">
-<svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#1f5c4a"/><path d="M11 27c4-9 18-9 22 0" stroke="#ffd23f" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="22" cy="16" r="5" fill="#ffd23f"/></svg>
+<img src="logo.png" alt="" width="72" height="72">
 <span>Schwabacher<br>Kinderstube</span></a>
 <nav aria-label="Hauptmenü">{nav_html}</nav>
 </div></header>
@@ -92,7 +92,10 @@ def startseite(kita, beitraege, termine):
         for t in kommende)
     zeiten = "<br>".join(e(z) for z in kita["oeffnungszeiten"])
     inhalt = f"""
-<section class="held"><div class="wrap">
+<section class="held">
+<div class="kreis k-tuerkis" style="width:220px;height:220px;left:-150px;top:-130px" aria-hidden="true"></div>
+<div class="kreis k-pink" style="width:150px;height:150px;right:-50px;top:-40px" aria-hidden="true"></div>
+<div class="wrap">
 <div class="text">
 <p class="unterzeile">{e(kita['unterzeile'])}</p>
 <h1>{e(kita['motto'])}</h1>
@@ -112,7 +115,7 @@ def startseite(kita, beitraege, termine):
 <div class="karten">{karten}</div>
 </div></section>
 
-<section id="konzept" class="mint"><div class="wrap">
+<section id="konzept" class="orange-hell"><div class="wrap">
 <h2>Unser Konzept</h2>
 <p style="max-width:46em">Wir arbeiten nach dem Situationsansatz: Was die Kinder gerade beschäftigt, wird zum Thema. Feste Abläufe und Rituale geben Sicherheit, kleine Gruppen ermöglichen Projekte und individuelle Förderung.</p>
 <ul class="chips">{werte}</ul>
@@ -124,7 +127,7 @@ def startseite(kita, beitraege, termine):
 <p style="max-width:46em">Die Kinderstube gehört den Familien. Jede Familie übernimmt eine Elternaufgabe, dazu kommen gemeinsame Arbeitssamstage und die Mitgliederversammlung, in der alle zusammen entscheiden.</p>
 </div></section>
 
-<section id="termine" class="gelb"><div class="wrap">
+<section id="termine" class="pink-hell"><div class="wrap">
 <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 24px">
 <h2>Termine</h2>
 <a href="termine.ics">Termine im eigenen Kalender abonnieren</a>
@@ -153,13 +156,16 @@ def startseite(kita, beitraege, termine):
 def unterstuetzen(kita):
     p = kita["projekt"]
     inhalt = f"""
-<section class="held"><div class="wrap">
+<section class="held flaeche">
+<div class="kreis k-orange" style="width:200px;height:200px;right:-70px;bottom:-90px" aria-hidden="true"></div>
+<div class="kreis k-pink" style="width:110px;height:110px;left:-40px;top:-50px" aria-hidden="true"></div>
+<div class="wrap">
 <div class="text">
 <p class="unterzeile">Unterstützen</p>
 <h1>Jeder Euro kommt hier direkt bei den Kindern an</h1>
 <p class="einleitung">Die Kinderstube hat keinen großen Träger im Rücken. Eltern führen den Verein selbst, mit eigenen Händen, an Arbeitssamstagen und in ihrer Freizeit. Ihre Unterstützung macht möglich, was über den Alltag hinausgeht.</p>
 </div>
-<div class="bild"><div class="kasten" style="color:var(--text)">
+<div class="bild"><div class="kasten" style="background:#fff">
 <h3>Gut zu wissen</h3>
 <p>Der Verein ist als gemeinnützig anerkannt (Förderung der Erziehung). Für Spenden stellen wir eine Zuwendungsbestätigung aus.</p>
 </div></div>
@@ -167,7 +173,7 @@ def unterstuetzen(kita):
 
 <section id="projekt"><div class="wrap zwei">
 <div>
-<p class="unterzeile" style="color:var(--rot);font-weight:700;margin:0 0 8px">Aktuelles Projekt</p>
+<p style="color:var(--pink-text);font-weight:700;margin:0 0 8px">Aktuelles Projekt</p>
 <h2>{e(p['titel'])}</h2>
 <p>{e(p['text'])}</p>
 </div>
@@ -178,7 +184,7 @@ def unterstuetzen(kita):
 </div>
 </div></section>
 
-<section class="mint"><div class="wrap">
+<section class="orange-hell"><div class="wrap">
 <h2>So können Sie helfen</h2>
 <div class="karten">
 <div class="karte"><span class="datum">Spende</span><h3>Einmal oder regelmäßig</h3><p>Jeder Betrag hilft. Sie erhalten eine Zuwendungsbestätigung.</p></div>
@@ -187,7 +193,7 @@ def unterstuetzen(kita):
 </div>
 </div></section>
 
-<section id="kontakt" class="gelb"><div class="wrap zwei">
+<section id="kontakt" class="pink-hell"><div class="wrap zwei">
 <div>
 <h2>Sprechen Sie uns an</h2>
 <p>Ob Spende, Sponsoring oder eine Idee: Unser Team „PR &amp; Projekte“ meldet sich schnell zurück.</p>
@@ -232,7 +238,7 @@ def main():
     (DIST / "unterstuetzen.html").write_text(unterstuetzen(kita), encoding="utf-8")
     (DIST / "termine.ics").write_text(kalender(termine), encoding="utf-8")
     (DIST / "robots.txt").write_text("User-agent: *\nDisallow: /\n", encoding="utf-8")
-    shutil.copy(ROOT / "static" / "style.css", DIST / "style.css")
+    shutil.copytree(ROOT / "static", DIST, dirs_exist_ok=True)
     entwuerfe = [b["datei"] for b in beitraege if b["status"] != "veröffentlicht"]
     print(f"Fertig: {len(beitraege) - len(entwuerfe)} Beiträge veröffentlicht, "
           f"{len(entwuerfe)} Entwürfe ({', '.join(entwuerfe) or '-'}), {len(termine)} Termine.")
