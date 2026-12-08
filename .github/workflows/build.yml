@@ -4,6 +4,16 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
 
 jobs:
   bauen:
@@ -15,9 +25,19 @@ jobs:
           python-version: "3.12"
       - name: Seite bauen
         run: python3 build.py
-      - name: Fertige Seite zum Herunterladen ablegen
-        uses: actions/upload-artifact@v4
+      - name: Fertige Seite für GitHub Pages ablegen
+        uses: actions/upload-pages-artifact@v3
         with:
-          name: website
           path: dist/
-          retention-days: 14
+
+  veroeffentlichen:
+    # Nur Änderungen auf main gehen online, Pull Requests (Entwürfe) nicht.
+    if: github.event_name != 'pull_request'
+    needs: bauen
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
