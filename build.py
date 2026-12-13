@@ -44,7 +44,7 @@ def datum_lesbar(iso):
 
 def seite(titel, kita, inhalt, aktiv):
     nav = [("index.html#aktuelles", "Aktuelles"), ("index.html#konzept", "Konzept"),
-           ("index.html#termine", "Termine"), ("unterstuetzen.html", "Unterstützen"),
+           ("index.html#einblicke", "Einblicke"), ("index.html#termine", "Termine"), ("unterstuetzen.html", "Unterstützen"),
            ("index.html#kontakt", "Kontakt")]
     nav_html = "".join(
         f'<a href="{h}"{" aria-current=\"page\"" if aktiv == t else ""}>{t}</a>' for h, t in nav)
@@ -69,7 +69,7 @@ def seite(titel, kita, inhalt, aktiv):
 {inhalt}
 </main>
 <footer class="fuss"><div class="wrap">
-<span>{e(kita['name'])} · {e(kita['vereinsregister'])} · gemeinnützig</span>
+<span>{e(kita['name'])} · {e(kita['adresse'])}<br>{e(kita['vereinsregister'])} · gemeinnützig</span>
 <span><a href="unterstuetzen.html">Unterstützen</a> · Impressum [folgt] · Datenschutz [folgt]</span>
 </div></footer>
 </body>
@@ -105,7 +105,11 @@ def startseite(kita, beitraege, termine):
 <a class="knopf rahmen" href="unterstuetzen.html">Kinderstube unterstützen</a>
 </div>
 </div>
-<div class="bild"><div class="bildplatz">Platz für ein Foto von Haus und Garten (ohne Kinder oder mit Einwilligung)</div></div>
+<div class="bild"><figure class="rundbild">
+<img src="bilder/tor-elefanten.jpg" alt="Bunt bemalte Elefanten am Gartentor der Kinderstube" width="682" height="682">
+<span class="kreis k-tuerkis" style="width:90px;height:90px;left:-10px;bottom:6%" aria-hidden="true"></span>
+<span class="kreis k-pink" style="width:46px;height:46px;right:4%;top:2%" aria-hidden="true"></span>
+</figure></div>
 </div></section>
 
 <section class="eckdaten"><div class="wrap">{eckdaten}</div></section>
@@ -120,6 +124,19 @@ def startseite(kita, beitraege, termine):
 <p style="max-width:46em">Wir arbeiten nach dem Situationsansatz: Was die Kinder gerade beschäftigt, wird zum Thema. Feste Abläufe und Rituale geben Sicherheit, kleine Gruppen ermöglichen Projekte und individuelle Förderung.</p>
 <ul class="chips">{werte}</ul>
 <p class="hinweis" style="margin-top:20px">Hier kommen später die Texte zu Konzept, Tagesablauf, Werkeltag und Kunterbuntem Nachmittag von der jetzigen Website hin.</p>
+</div></section>
+
+<section id="einblicke"><div class="wrap">
+<h2>Einblicke</h2>
+<p style="max-width:46em;margin-top:0">Ein Altbau mitten in der Stadt, ein großer Garten hinterm Haus und Räume, die die Kinder mitgestalten.</p>
+<div class="galerie">
+<figure class="gross"><img src="bilder/garten.jpg" alt="Garten mit Klettergerüst, Sandfläche und Wimpelkette" loading="lazy" width="1024" height="682"><figcaption>Unser Garten</figcaption></figure>
+<figure><img src="bilder/gruppenraum.jpg" alt="Gruppenraum mit Holzgalerie, Bücherregal und Kinderküche" loading="lazy" width="684" height="576"><figcaption>Gruppenraum mit Galerie</figcaption></figure>
+<figure><img src="bilder/kunstwerke.jpg" alt="Selbst gemalte Herbstbilder der Kinder am Fenster" loading="lazy" width="1024" height="640"><figcaption>Kunstwerke der Kinder</figcaption></figure>
+<figure><img src="bilder/haus-klettergeruest.jpg" alt="Klettergerüst vor dem gelben Haus der Kinderstube" loading="lazy" width="690" height="900"><figcaption>Klettern direkt am Haus</figcaption></figure>
+<figure class="breit"><img src="bilder/eingang.jpg" alt="Eingang der Kinderstube mit Schild und bemalter Säule" loading="lazy" width="1024" height="682"><figcaption>Unser Eingang in der Alexanderstraße</figcaption></figure>
+</div>
+<p class="hinweis" style="margin-top:14px">Fotos von der jetzigen Website, bewusst ohne Kinder.</p>
 </div></section>
 
 <section id="eltern"><div class="wrap">
@@ -165,7 +182,9 @@ def unterstuetzen(kita):
 <h1>Jeder Euro kommt hier direkt bei den Kindern an</h1>
 <p class="einleitung">Die Kinderstube hat keinen großen Träger im Rücken. Eltern führen den Verein selbst, mit eigenen Händen, an Arbeitssamstagen und in ihrer Freizeit. Ihre Unterstützung macht möglich, was über den Alltag hinausgeht.</p>
 </div>
-<div class="bild"><div class="kasten" style="background:#fff">
+<div class="bild" style="flex-direction:column;gap:20px;align-items:stretch">
+<figure class="foto"><img src="bilder/kunstwerke.jpg" alt="Selbst gemalte Bilder der Kinder am Fenster" width="1024" height="640"></figure>
+<div class="kasten" style="background:#fff">
 <h3>Gut zu wissen</h3>
 <p>Der Verein ist als gemeinnützig anerkannt (Förderung der Erziehung). Für Spenden stellen wir eine Zuwendungsbestätigung aus.</p>
 </div></div>
@@ -177,10 +196,13 @@ def unterstuetzen(kita):
 <h2>{e(p['titel'])}</h2>
 <p>{e(p['text'])}</p>
 </div>
+<div>
 <div class="fortschritt">
-<div style="display:flex;justify-content:space-between;gap:12px;font-weight:700"><span>Ziel: {e(p['ziel'])}</span><span>bisher: {e(p['stand'])}</span></div>
-<div class="balken"><div style="width:4%"></div></div>
-<p class="hinweis" style="margin:10px 0 0">Beispiel – wird bei jeder Zusage aktualisiert.</p>
+<div style="display:flex;justify-content:space-between;gap:12px;font-weight:700"><span>Bedarf: {e(p['ziel'])}</span><span>bisher: {e(p['stand'] or 'folgt')}</span></div>
+<div class="balken"><div style="width:{int(p.get('prozent', 0))}%"></div></div>
+<p class="hinweis" style="margin:10px 0 0">Wird bei jeder Zusage aktualisiert.</p>
+</div>
+<figure class="foto" style="margin-top:20px"><img src="bilder/garten.jpg" alt="Garten der Kinderstube, das Forschungsgelände der kleinen Umweltforscher" loading="lazy" width="1024" height="682"></figure>
 </div>
 </div></section>
 

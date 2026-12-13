@@ -14,17 +14,37 @@
     "Fr 7:30–14:00 Uhr"
   ],
   "eckdaten": [
-    { "zahl": "25 Kinder", "text": "von 2,5 Jahren bis zum Schulkindalter" },
-    { "zahl": "Seit 1971", "text": "ohne kirchlichen oder städtischen Träger" },
-    { "zahl": "Großer Garten", "text": "mit Matschberg, Fußballplatz und Sandkasten" },
-    { "zahl": "Bio-Essen", "text": "ausgewogene Ernährung jeden Tag" }
+    {
+      "zahl": "25 Kinder",
+      "text": "von 2,5 Jahren bis zum Schulkindalter"
+    },
+    {
+      "zahl": "Seit 1971",
+      "text": "ohne kirchlichen oder städtischen Träger"
+    },
+    {
+      "zahl": "Großer Garten",
+      "text": "mit Matschberg, Fußballplatz und Sandkasten"
+    },
+    {
+      "zahl": "Bio-Essen",
+      "text": "ausgewogene Ernährung jeden Tag"
+    }
   ],
-  "werte": ["Bewegung", "Kreativität", "Gemeinschaft", "Natur", "Bio-Ernährung", "Vorschule"],
+  "werte": [
+    "Bewegung",
+    "Kreativität",
+    "Gemeinschaft",
+    "Natur",
+    "Bio-Ernährung",
+    "Vorschule"
+  ],
   "vereinsregister": "VR 10186, Amtsgericht Schwabach",
   "projekt": {
     "titel": "Kleine Umweltforscher",
     "text": "Einmal pro Woche wird die Kinderstube zum Forscherlabor: Was schwimmt, was sinkt? Wohin versickert der Regen im Garten? Mit Lupen, Messbechern und Magneten erforschen die Kinder Wasser, Luft, Licht und die Natur direkt vor der Tür.",
-    "ziel": "[ZIEL IN EURO]",
-    "stand": "[BISHER]"
+    "ziel": "ca. 600–850 €",
+    "stand": "",
+    "prozent": 0
   }
 }
