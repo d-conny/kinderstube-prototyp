@@ -1,5 +1,5 @@
 ---
-titel: Sparda Ausschreibung gewonnen
+titel: Sparda Ausschreibung gewonnen!
 datum: 2026-12-22
 status: veröffentlicht
 ---
