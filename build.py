@@ -70,7 +70,7 @@ def seite(titel, kita, inhalt, aktiv):
 </main>
 <footer class="fuss"><div class="wrap">
 <span>{e(kita['name'])} · {e(kita['adresse'])}<br>{e(kita['vereinsregister'])} · gemeinnützig</span>
-<span><a href="unterstuetzen.html">Unterstützen</a> · Impressum [folgt] · Datenschutz [folgt]</span>
+<span><a href="unterstuetzen.html">Unterstützen</a> · Impressum [folgt] · Datenschutz [folgt] · <a href="bearbeiten/">Bearbeiten</a></span>
 </div></footer>
 </body>
 </html>

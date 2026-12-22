@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Website bearbeiten – Schwabacher Kinderstube (Entwurf)</title>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="bearbeiten.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<div class="entwurf-banner" role="note">Entwurf – Bearbeitungsseite des Prototyps, nicht die offizielle Website</div>
+<header class="kopf"><div class="wrap">
+<a class="marke" href="../index.html"><img src="../logo.png" alt="" width="56" height="56"><span>Website<br>bearbeiten</span></a>
+<div id="wer" class="wer" hidden><span id="wer-name"></span> <button type="button" class="knopf-klein" id="abmelden">Abmelden</button></div>
+</div></header>
+
+<main class="wrap bearbeiten">
+<div id="meldung" class="meldung" role="status" aria-live="polite" hidden></div>
+
+<!-- Anmelden -->
+<section id="anmelden" class="kasten anmelde-kasten" hidden>
+<h1>Anmelden</h1>
+<p>Hier ändert ihr Neuigkeiten und Termine der Website. Jede Änderung geht erst online, wenn eine zweite Person sie freigibt.</p>
+<form id="anmelde-form">
+<label>Dein Name<input id="f-name" required autocomplete="name" placeholder="z. B. Vanessa"></label>
+<label>Zugangsschlüssel<input id="f-token" type="password" required autocomplete="off" placeholder="github_pat_…"></label>
+<button class="knopf primaer" type="submit">Anmelden</button>
+</form>
+<details>
+<summary>Woher bekomme ich den Zugangsschlüssel?</summary>
+<p><b>Normalfall:</b> Der Schlüssel liegt im Passman-Tresor „Kinderstube“ (Eintrag „Website bearbeiten“). Er gehört zum gemeinsamen GitHub-Konto der Kita, ihr braucht also kein eigenes Konto.</p>
+<p><b>Neuen Schlüssel erstellen</b> (macht die Person mit dem Kita-Konto, etwa einmal im Jahr):</p>
+<ol>
+<li>Bei github.com mit dem Kita-Konto anmelden.</li>
+<li><a id="token-link" href="#" target="_blank" rel="noopener">Diesen Link öffnen</a>. Name, Laufzeit und Rechte sind schon ausgefüllt.</li>
+<li>Bei „Repository access“ <b>Only select repositories</b> und das Website-Repository wählen.</li>
+<li>Prüfen, dass bei „Permissions“ <b>Contents</b> und <b>Pull requests</b> auf „Read and write“ stehen. Mehr Rechte braucht es nicht.</li>
+<li>„Generate token“ klicken und den Schlüssel in Passman speichern.</li>
+</ol>
+<p class="hinweis">Der Schlüssel bleibt nur in diesem Browser gespeichert. Auf fremden Geräten nach der Arbeit „Abmelden“ klicken.</p>
+</details>
+</section>
+
+<!-- Arbeitsbereich -->
+<section id="arbeit" hidden>
+<nav class="reiter" role="tablist" aria-label="Bereiche">
+<button role="tab" id="tab-beitraege" aria-controls="p-beitraege" aria-selected="true">Neuigkeiten</button>
+<button role="tab" id="tab-termine" aria-controls="p-termine" aria-selected="false">Termine</button>
+<button role="tab" id="tab-freigaben" aria-controls="p-freigaben" aria-selected="false">Freigaben <span id="anzahl-freigaben" class="zaehler" hidden></span></button>
+</nav>
+
+<div id="p-beitraege" role="tabpanel" aria-labelledby="tab-beitraege">
+<div class="leiste"><h2>Neuigkeiten</h2><button class="knopf primaer" id="neu-beitrag" type="button">Neue Neuigkeit</button></div>
+<form id="beitrag-form" class="kasten editor" hidden>
+<h3 id="beitrag-form-titel">Neue Neuigkeit</h3>
+<div class="editor-raster">
+<div>
+<label>Überschrift<input id="b-titel" required maxlength="90"></label>
+<label>Datum<input id="b-datum" type="date" required></label>
+<label>Text <span class="hinweis">(Leerzeile = neuer Absatz)</span><textarea id="b-text" rows="7" required></textarea></label>
+<label class="haken"><input id="b-sichtbar" type="checkbox" checked> Nach der Freigabe auf der Website zeigen</label>
+</div>
+<div><p class="vorschau-titel">Vorschau</p><article class="karte" id="b-vorschau"></article></div>
+</div>
+<div class="knoepfe-reihe">
+<button class="knopf primaer" type="submit">Zur Freigabe einreichen</button>
+<button class="knopf rahmen" type="button" id="b-abbrechen">Abbrechen</button>
+</div>
+</form>
+<div id="beitrag-liste" class="liste"></div>
+</div>
+
+<div id="p-termine" role="tabpanel" aria-labelledby="tab-termine" hidden>
+<div class="leiste"><h2>Termine</h2><button class="knopf rahmen" id="neu-termin" type="button">Termin hinzufügen</button></div>
+<p class="hinweis">„Anzeige“ ist optional, z. B. „bis 17.12.2026“ oder „Oktober 2027“. Leer bleibt das Datum stehen. Die Reihenfolge ergibt sich aus dem Datum.</p>
+<div id="termin-liste"></div>
+<div class="kasten aenderungen" id="termin-aenderungen" hidden></div>
+<div class="knoepfe-reihe">
+<button class="knopf primaer" id="termine-einreichen" type="button" disabled>Zur Freigabe einreichen</button>
+<button class="knopf rahmen" id="termine-zuruecksetzen" type="button" disabled>Änderungen verwerfen</button>
+</div>
+</div>
+
+<div id="p-freigaben" role="tabpanel" aria-labelledby="tab-freigaben" hidden>
+<div class="leiste"><h2>Warten auf Freigabe</h2><button class="knopf rahmen" id="freigaben-neu-laden" type="button">Aktualisieren</button></div>
+<p class="hinweis">Bitte nur Änderungen freigeben, die jemand anderes eingereicht hat. Nach der Freigabe ist die Änderung nach etwa einer Minute online.</p>
+<div id="freigabe-liste" class="liste"></div>
+</div>
+</section>
+</main>
+</body>
+</html>
